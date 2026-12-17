@@ -67,10 +67,20 @@ jobs:
         run: npm ci
       - name: Build with Gatsby
         run: npm run build
+      # The archive actions/upload-pages-artifact makes leaves out every dot-entry, including /.well-known
+      # (Android App Links need /.well-known/assetlinks.json). This one skips them all except .well-known.
+      - name: Archive artifact
+        working-directory: ./public
+        run: |
+          find . -mindepth 1 -name '.*' ! -name .well-known -prune -o -print0 |
+            tar --null --no-recursion --dereference --hard-dereference -cvf "$RUNNER_TEMP/artifact.tar" -T -
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
-          path: ./public
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   # Deployment job
   deploy:
