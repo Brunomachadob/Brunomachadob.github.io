@@ -2,7 +2,6 @@ import * as React from 'react';
 import { FC, PropsWithChildren } from 'react';
 import { subtractDates } from '../utils/subtractDates';
 import { TehcnologyList } from './TechnologyList';
-import { Divider } from './Divider';
 
 export const Experience: FC<
   PropsWithChildren<{
@@ -28,19 +27,25 @@ export const Experience: FC<
     `${years > 0 ? `${years} yrs` : ''} ${months > 0 ? `${months} mos` : ''}`.trim();
 
   return (
-    <div>
-      <p className="primary-accent-text text-lg">{`${position} @ ${company}`}</p>
-      <div className="space-x-2">
-        <span className="text-sm opacity-90">{`${formattedStartDate} - ${formattedEndDate} · ${formattedPeriod} | ${location}`}</span>
-        {technologies && (
-          <>
-            <span className="text-xl">|</span>
-            <TehcnologyList technologies={technologies} />
-          </>
-        )}
+    <article className="pines-card p-6 sm:p-7">
+      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
+        <h3 className="font-brand text-lg sm:text-xl font-bold text-[#eafff5]">
+          {position} <span className="text-[#3be08f]">@ {company}</span>
+        </h3>
+        <p className="text-xs sm:text-sm text-[#8fd9b8] shrink-0">
+          {`${formattedStartDate} – ${formattedEndDate} · ${formattedPeriod} · ${location}`}
+        </p>
       </div>
-      <div className="mt-4">{children}</div>
-      <Divider />
-    </div>
+      {children && (
+        <div className="mt-4 space-y-2.5 text-[0.95rem] text-[#cdeee0] leading-relaxed">
+          {children}
+        </div>
+      )}
+      {technologies && (
+        <div className="mt-5 pt-4 border-t border-[#8fd9b8]/15">
+          <TehcnologyList technologies={technologies} />
+        </div>
+      )}
+    </article>
   );
 };

@@ -1,35 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 @import url('https://cdn.jsdelivr.net/gh/konpa/devicon@master/devicon.min.css');
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/montserrat-700.woff2') format('woff2');
+}
+
 @theme {
-  --font-roboto: "Roboto", sans-serif;
+  --color-deep: #0a3f3a;
+  --color-band-top: #0b3b3a;
+  --color-mid: #0e5a50;
+  --color-ink: #eafff5;
+  --color-lead: #cdeee0;
+  --color-muted: #bfe6d5;
+  --color-soft: #8fd9b8;
+  --color-mint: #3be08f;
+  --color-mint-bright: #7af0b8;
+  --font-brand: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-roboto: 'Roboto', sans-serif;
+}
+
+:root {
+  --color-deep: #0a3f3a;
+  --color-band-top: #0b3b3a;
+  --color-mid: #0e5a50;
+  --color-ink: #eafff5;
+  --color-lead: #cdeee0;
+  --color-muted: #bfe6d5;
+  --color-soft: #8fd9b8;
+  --color-mint: #3be08f;
+  --color-mint-bright: #7af0b8;
+  --font-brand: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-deep);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
 }
 
 @utility primary-accent-color {
-    @apply bg-gradient-to-r from-indigo-500 to-blue-500;
+  background-color: #3be08f;
 }
 
 @utility primary-accent-text {
-    @apply primary-accent-color font-bold bg-clip-text text-transparent;
+  color: #3be08f;
+  font-weight: 700;
 }
 
 @layer components {
-    .scroll-to-top-btn {
-        bottom: 5%;
-        right: 5%;
-        width: 30px;
-        height: 30px;
-    }
+  .hero-band {
+    background:
+      radial-gradient(
+        ellipse 55% 48% at 82% 24%,
+        rgba(59, 224, 143, 0.14),
+        rgba(31, 191, 124, 0.04) 55%,
+        transparent 100%
+      ),
+      linear-gradient(180deg, #0b3b3a 0%, #0a3f3a 100%);
+  }
 
-    .scroll-to-top-btn-arrow {
-        border: solid rgba(255,255,255,0.7);
-        border-width: 0 3px 3px 0;
-        display: inline-block;
-        padding: 5px;
-        margin-left: 9px;
-        margin-top: 11px;
-        transform: rotate(-135deg);
-        -webkit-transform: rotate(-135deg);
-    }
+  .pines-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fd9b8;
+  }
+
+  .pines-card {
+    border-radius: 14px;
+    border: 1px solid rgba(143, 217, 184, 0.24);
+    background: rgba(255, 255, 255, 0.05);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .pines-card-interactive:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(143, 217, 184, 0.52);
+  }
+
+  .pines-chip {
+    border-radius: 10px;
+    border: 1px solid rgba(143, 217, 184, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .pines-chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(143, 217, 184, 0.55);
+  }
+
+  .landscape-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 18%);
+  }
 }

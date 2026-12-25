@@ -6,78 +6,141 @@ import { SectionSubTitle, SectionTitle } from '../components/Section';
 import { Project, ProjectBody, ProjectTitle } from '../components/Project';
 import { TehcnologyList } from '../components/TechnologyList';
 import { Experience } from '../components/Experience';
+import { LandscapeGround } from '../components/LandscapeGround';
 
 const name = 'Bruno Brandão';
 
 export const Head: HeadFC = () => (
   <>
     <html lang="en" className="scroll-smooth" />
-    <body className="antialiased text-gray-800 dark:text-slate-400 bg-gray-100 dark:bg-gray-800" />
+    <body className="antialiased bg-[#0a3f3a] text-[#eafff5] selection:bg-[#3be08f]/25 selection:text-[#eafff5]" />
+    <meta name="theme-color" content="#0b3b3a" />
+    <meta
+      name="description"
+      content="Bruno Brandão — Lead Software Engineer @ N26 in Berlin."
+    />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossOrigin="anonymous"
+    />
     <title>{name}</title>
   </>
 );
 
 const IndexPage: React.FC<PageProps> = () => {
   return (
-    <>
-      <main className="container mx-auto px-4">
+    <div className="min-h-screen flex flex-col bg-[#0a3f3a] text-[#eafff5]">
+      <div className="hero-band">
+        <header className="max-w-[70rem] mx-auto px-5 sm:px-8 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <a
+            href="#about"
+            className="font-brand font-bold tracking-[0.12em] text-sm sm:text-[0.9375rem] uppercase text-[#eafff5] hover:text-[#3be08f] transition-colors whitespace-nowrap"
+          >
+            BRUNO BRANDÃO
+          </a>
+          <nav
+            aria-label="Primary"
+            className="flex items-center gap-4 sm:gap-6 text-[0.8125rem] sm:text-sm text-[#cdeee0]"
+          >
+            <a href="#experience" className="hover:text-[#3be08f] transition-colors whitespace-nowrap">
+              Experience
+            </a>
+            <a href="#education" className="hover:text-[#3be08f] transition-colors whitespace-nowrap">
+              Education
+            </a>
+            <a href="#projects" className="hover:text-[#3be08f] transition-colors whitespace-nowrap">
+              Projects
+            </a>
+          </nav>
+        </header>
+
         <section
           id="about"
-          className="container grid justify-items-center max-w-screen-xl mx-auto px-4 scroll-mt-16 my-10"
+          className="max-w-[70rem] mx-auto px-5 sm:px-8 pt-6 pb-14 sm:pt-12 sm:pb-20 scroll-mt-16"
         >
-          <div className="flex flex-col md:flex-row justify-center items-center">
-            <img
-              className="flex rounded-full max-w-64 m-4"
-              src="https://avatars2.githubusercontent.com/u/4688763"
-            />
-            <div className="flex flex-col justify-center items-start m-4">
-              <p className={`primary-accent-text text-6xl`}>Hello, I&apos;m Bruno.</p>
-              <p className={`primary-accent-text text-4xl`}>Lead Software Engineer @ N26</p>
-              <div className="flex flex-row justify-center mb-4">
-                <Link
+          <div className="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-10 md:gap-14">
+            <div className="flex flex-col items-start max-w-2xl">
+              <p className="pines-eyebrow mb-3">Lead Software Engineer · Berlin</p>
+              <h1 className="font-brand font-bold text-[#eafff5] text-[clamp(2.25rem,6vw,3.9rem)] leading-[1.06] tracking-[-0.015em]">
+                Hello, I&apos;m Bruno.
+              </h1>
+              <p className="font-brand font-bold text-[#3be08f] text-[clamp(1.25rem,3vw,1.75rem)] leading-snug mt-3">
+                Lead Software Engineer @ N26
+              </p>
+
+              <div className="mt-6 space-y-3 text-base sm:text-[1.0625rem] text-[#cdeee0] leading-relaxed">
+                <p>
+                  I&apos;m knowledge addicted, graduated in Computer Engineering that loves math,
+                  physics and astronomy, that also happens to be a passionate and experienced
+                  Software Engineer.
+                </p>
+                <p>
+                  Currently living in Berlin 🇩🇪, working for{' '}
+                  <Link title="N26" href="https://n26.com/en-de">
+                    N26
+                  </Link>
+                  , helping them build the first bank you&apos;ll love.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 mt-7">
+                <a
                   title="Email"
                   href="mailto:brunomb.web@gmail.com"
-                  includeLinkIcon={false}
-                  className="m-2 ml-0 text-2xl"
+                  className="pines-chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#eafff5] hover:text-[#3be08f]"
                 >
-                  <i className="devicon-google-plain"></i>
-                </Link>
-                <Link
+                  <i className="devicon-google-plain text-base text-[#3be08f]" aria-hidden="true" />
+                  <span>Email</span>
+                </a>
+                <a
                   title="LinkedIn"
                   href="https://www.linkedin.com/in/brunomachadob/"
-                  includeLinkIcon={false}
-                  className="m-2 text-2xl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pines-chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#eafff5] hover:text-[#3be08f]"
                 >
-                  <i className="devicon-linkedin-plain"></i>
-                </Link>
-                <Link
+                  <i className="devicon-linkedin-plain text-base text-[#3be08f]" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
                   title="Github"
                   href="https://github.com/brunomachadob"
-                  includeLinkIcon={false}
-                  className="m-2 text-2xl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pines-chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#eafff5] hover:text-[#3be08f]"
                 >
-                  <i className="devicon-github-original"></i>
-                </Link>
+                  <i className="devicon-github-original text-base text-[#3be08f]" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
               </div>
-              <p>
-                I&apos;m knowledge addicted, graduated in Computer Engineering that loves math,
-                physics and astronomy, that also happens to be a passionate and experienced Software
-                Engineer.
-              </p>
-              <br />
-              <p>
-                Currently living in Berlin 🇩🇪, working for{' '}
-                <Link title="N26" href="https://n26.com/en-de">
-                  N26
-                </Link>
-                , helping them build the first bank you&apos;ll love.
-              </p>
+            </div>
+
+            <div className="shrink-0">
+              <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-2xl overflow-hidden bg-[#0e5a50] border border-[#8fd9b8]/35 shadow-[0_0_60px_rgba(59,224,143,0.16)] flex items-center justify-center">
+                <span
+                  className="font-brand font-bold text-3xl sm:text-4xl text-[#8fd9b8]/70 select-none"
+                  aria-hidden="true"
+                >
+                  BB
+                </span>
+                <img
+                  className="absolute inset-0 w-full h-full object-cover"
+                  src="https://avatars2.githubusercontent.com/u/4688763"
+                  alt="Bruno Brandão"
+                />
+              </div>
             </div>
           </div>
         </section>
-        <section id="experience" className="container scroll-mt-16 my-10">
+      </div>
+
+      <main className="flex-1 w-full max-w-[70rem] mx-auto px-5 sm:px-8 space-y-16 sm:space-y-20 pb-10">
+        <section id="experience" className="scroll-mt-10">
           <SectionTitle>Experience</SectionTitle>
-          <div className="mt-5 space-y-10">
+          <div className="mt-6 space-y-5">
             <Experience
               position="Lead Backend Engineer"
               company="N26"
@@ -181,9 +244,10 @@ const IndexPage: React.FC<PageProps> = () => {
             </Experience>
           </div>
         </section>
-        <section id="education" className="container scroll-mt-16 my-10">
+
+        <section id="education" className="scroll-mt-10">
           <SectionTitle>Education</SectionTitle>
-          <div className="mt-5 space-y-10">
+          <div className="mt-6 space-y-5">
             <Experience
               position="Computer Engineering"
               company="UNIUBE"
@@ -193,12 +257,13 @@ const IndexPage: React.FC<PageProps> = () => {
             />
           </div>
         </section>
-        <section id="projects" className="container scroll-mt-16 my-10">
+
+        <section id="projects" className="scroll-mt-10">
           <SectionTitle>Projects and toy applications</SectionTitle>
           <SectionSubTitle>
             Bellow you will find some projects and toy applications I have created
           </SectionSubTitle>
-          <div className="mt-5 space-y-10">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             <Project>
               <ProjectTitle
                 href="https://brunomb.com/xgh"
@@ -209,8 +274,8 @@ const IndexPage: React.FC<PageProps> = () => {
               <ProjectBody>
                 <p>
                   Simply to not let the joke die. The{' '}
-                  <span className="font-bold">best methodology</span> for software development is
-                  back!
+                  <span className="font-bold text-[#eafff5]">best methodology</span> for software
+                  development is back!
                 </p>
                 <p>
                   Now we have a proper website with an English version, and you can share anchor
@@ -266,7 +331,7 @@ const IndexPage: React.FC<PageProps> = () => {
                   This is a toy application I created to help me find a valid possible word based in
                   an input that be either:
                 </p>
-                <ul className="list-disc ml-8">
+                <ul className="list-disc ml-6">
                   <li>scrambled (e.g. lolhe wdlro)</li>
                   <li>with characters placeholders (e.g. he_lo wo_ld)</li>
                 </ul>
@@ -288,7 +353,7 @@ const IndexPage: React.FC<PageProps> = () => {
                   This is a scratch implementation of Diffie-Hellman I created to consolidate the
                   learnings about it.
                 </p>
-                <p className="italic">
+                <p className="italic text-[#bfe6d5]">
                   You can simply copy and paste it into a IntelliJ IDEA scratch and run.
                 </p>
               </ProjectBody>
@@ -305,7 +370,7 @@ const IndexPage: React.FC<PageProps> = () => {
                   This is a scratch implementation of an Onion Routing system I created to
                   consolidate the learnings about it.
                 </p>
-                <p className="italic">
+                <p className="italic text-[#bfe6d5]">
                   You can simply copy and paste it into a IntelliJ IDEA scratch and run.
                 </p>
               </ProjectBody>
@@ -319,7 +384,7 @@ const IndexPage: React.FC<PageProps> = () => {
                   This is a toy library I created to learn and implement a basic Flux architecture.
                 </p>
                 <p>It contains all the basic features expected from the architecture, like:</p>
-                <ul className="list-disc ml-8">
+                <ul className="list-disc ml-6">
                   {[
                     'Dispatch mechanism',
                     'Middlewares',
@@ -330,7 +395,7 @@ const IndexPage: React.FC<PageProps> = () => {
                     'Thread safe store',
                   ].map((item) => (
                     <li key={item}>
-                      <input type="checkbox" disabled={true} checked={true} />
+                      <input type="checkbox" disabled={true} checked={true} readOnly />
                       {` ${item}`}
                     </li>
                   ))}
@@ -359,17 +424,26 @@ const IndexPage: React.FC<PageProps> = () => {
           </div>
         </section>
       </main>
-      <footer className="flex flex-col items-center p-4 space-y-2">
-        <p>
-          This page is hosted by <i title='Github Pages' className="devicon-github-original"></i> and powered by
-        </p>
-        <TehcnologyList
-          colored
-          technologies={['typescript', 'react', 'gatsby', 'tailwindcss', 'devicon']}
-        />
-      </footer>
+
+      <div className="relative mt-4">
+        <LandscapeGround />
+        <footer className="bg-[#0a3f3a] border-t border-[#8fd9b8]/15">
+          <div className="max-w-[70rem] mx-auto px-5 sm:px-8 py-8 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-[#bfe6d5]">
+              This page is hosted by{' '}
+              <i title="Github Pages" className="devicon-github-original text-[#eafff5]" /> GitHub
+              Pages and powered by
+            </p>
+            <TehcnologyList
+              colored
+              technologies={['typescript', 'react', 'gatsby', 'tailwindcss', 'devicon']}
+            />
+          </div>
+        </footer>
+      </div>
+
       <ScrollTopButton />
-    </>
+    </div>
   );
 };
 

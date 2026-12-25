@@ -1,49 +1,44 @@
 import * as React from 'react';
 import { Link, HeadFC, PageProps } from 'gatsby';
 
-const pageStyles = {
-  color: '#232129',
-  padding: '96px',
-  fontFamily: '-apple-system, Roboto, sans-serif, serif',
-};
-const headingStyles = {
-  marginTop: 0,
-  marginBottom: 64,
-  maxWidth: 320,
-};
-
-const paragraphStyles = {
-  marginBottom: 48,
-};
-const codeStyles = {
-  color: '#8A6534',
-  padding: 4,
-  backgroundColor: '#FFF4DB',
-  fontSize: '1.25rem',
-  borderRadius: 4,
-};
-
 const NotFoundPage: React.FC<PageProps> = () => {
   return (
-    <main style={pageStyles}>
-      <h1 style={headingStyles}>Page not found</h1>
-      <p style={paragraphStyles}>
-        Sorry 😔, we couldn’t find what you were looking for.
-        <br />
-        {process.env.NODE_ENV === 'development' ? (
+    <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center bg-[#0a3f3a] text-[#eafff5]">
+      <p className="pines-eyebrow mb-3">404</p>
+      <h1 className="font-brand font-bold text-4xl sm:text-5xl text-[#eafff5] mb-4">
+        Page not found
+      </h1>
+      <p className="text-[#cdeee0] max-w-md mb-8">
+        Sorry, we couldn&apos;t find what you were looking for.
+        {process.env.NODE_ENV === 'development' && (
           <>
             <br />
-            Try creating a page in <code style={codeStyles}>src/pages/</code>.
-            <br />
+            <span className="inline-block mt-2 text-sm text-[#8fd9b8]">
+              Try creating a page in <code className="text-[#3be08f]">src/pages/</code>.
+            </span>
           </>
-        ) : null}
-        <br />
-        <Link to="/">Go home</Link>.
+        )}
       </p>
+      <Link
+        to="/"
+        className="pines-chip inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#eafff5] hover:text-[#3be08f]"
+      >
+        <span>Go home</span>
+        <span className="text-[#3be08f]" aria-hidden="true">
+          &rarr;
+        </span>
+      </Link>
     </main>
   );
 };
 
 export default NotFoundPage;
 
-export const Head: HeadFC = () => <title>Not found</title>;
+export const Head: HeadFC = () => (
+  <>
+    <html lang="en" />
+    <body className="antialiased bg-[#0a3f3a] text-[#eafff5]" />
+    <meta name="theme-color" content="#0b3b3a" />
+    <title>Not found</title>
+  </>
+);
