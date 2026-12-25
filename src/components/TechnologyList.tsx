@@ -26,6 +26,8 @@ const TECH_LABELS: Record<string, string> = {
   gatsby: 'Gatsby',
   tailwindcss: 'Tailwind CSS',
   devicon: 'Devicon',
+  android: 'Android',
+  css3: 'CSS3',
 };
 
 const formatLabel = (tech: string) =>

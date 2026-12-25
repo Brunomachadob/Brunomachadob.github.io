@@ -42,4 +42,23 @@ describe("IndexPage", () => {
     const { getByRole } = render(<IndexPage {...mockPageProps} />)
     expect(getByRole("heading", { name: /Experience/i })).toBeInTheDocument()
   })
+
+  it("renders Pines & Bits as the first pinned full-width project", () => {
+    const { container, getByLabelText, getByTitle } = render(<IndexPage {...mockPageProps} />)
+    const articles = container.querySelectorAll("#projects article")
+    expect(articles.length).toBeGreaterThan(0)
+    const firstArticle = articles[0]
+    expect(firstArticle).toHaveClass("md:col-span-2")
+    expect(firstArticle).toContainElement(getByLabelText(/Pinned project/i))
+    const link = getByTitle("Pines & Bits")
+    expect(link).toHaveAttribute("href", "https://pinesandbits.github.io/")
+    expect(firstArticle).toContainElement(link)
+  })
+
+  it("shows the proper description for Game Studio Fidelity Program without duplicating Bible reading text", () => {
+    const { getAllByText, getByTitle } = render(<IndexPage {...mockPageProps} />)
+    expect(getAllByText(/study\/research compilation of my Bible reading/i)).toHaveLength(1)
+    const fidelityCard = getByTitle("Game Studio Fidelity Program").closest("article")
+    expect(fidelityCard).toHaveTextContent(/smart discounts based on games users already own/i)
+  })
 })

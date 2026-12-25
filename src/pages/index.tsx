@@ -264,6 +264,26 @@ const IndexPage: React.FC<PageProps> = () => {
             Bellow you will find some projects and toy applications I have created
           </SectionSubTitle>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Project pinned>
+              <ProjectTitle
+                href="https://pinesandbits.github.io/"
+                technologies={['android', 'html5', 'css3', 'github']}
+              >
+                Pines &amp; Bits
+              </ProjectTitle>
+              <ProjectBody>
+                <p>
+                  My indie studio for small, evergreen, privacy-first apps made with care.
+                </p>
+                <p>
+                  Home of{' '}
+                  <Link title="Chip Looper" href="https://pinesandbits.github.io/chiplooper/">
+                    Chip Looper
+                  </Link>
+                  , a pocket 8-bit synth and song looper for Android.
+                </p>
+              </ProjectBody>
+            </Project>
             <Project>
               <ProjectTitle
                 href="https://brunomb.com/xgh"
@@ -308,14 +328,14 @@ const IndexPage: React.FC<PageProps> = () => {
                 Game Studio Fidelity Program
               </ProjectTitle>
               <ProjectBody>
-                <p>This is a study/research compilation of my Bible reading.</p>
                 <p>
-                  My idea is to have a living document that will be updated from time to time
-                  according to new understandings, debates with friends and more researches.
+                  This is a small toy application showcasing a fidelity program that game studios
+                  could apply on a marketplace (such as Steam) to offer smart discounts based on
+                  games users already own in their library.
                 </p>
                 <p>
-                  I also have plans to use this in quick sessions with people that are interested on
-                  learning and debating about it.
+                  It supports configurable discount rules for owning other titles from the same
+                  studio, the same franchise, or a previous game in a series.
                 </p>
               </ProjectBody>
             </Project>

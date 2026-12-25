@@ -102,6 +102,26 @@
     border-color: rgba(143, 217, 184, 0.52);
   }
 
+  .pines-card-pinned {
+    border-color: rgba(59, 224, 143, 0.38);
+    background: linear-gradient(
+      135deg,
+      rgba(59, 224, 143, 0.09) 0%,
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+  }
+
+  .pines-card-pinned:hover {
+    border-color: rgba(59, 224, 143, 0.62);
+    background: linear-gradient(
+      135deg,
+      rgba(59, 224, 143, 0.14) 0%,
+      rgba(255, 255, 255, 0.09) 55%,
+      rgba(255, 255, 255, 0.07) 100%
+    );
+  }
+
   .pines-chip {
     border-radius: 10px;
     border: 1px solid rgba(143, 217, 184, 0.28);
